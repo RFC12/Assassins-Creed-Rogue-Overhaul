@@ -6,8 +6,11 @@
 
 ## English
 
-| What | Status in revision 37 | Evidence |
+| What | Status in revision 38 | Evidence |
 | --- | --- | --- |
+| The ship stopped in a mission, before its last battle, until the hood was turned off (one report) | Mitigated, that mission pending | We haven't repeated it, and nobody has played that mission with R38 yet. The log showed that, with the hood on Auto, the mod took his hands to it a second after taking the helm. Game, on 2 January: some five minutes sailing, and the mod did nothing with the hood or the neckerchief at the helm. All modes: simulated |
+| Attacks on civilians, above all when landing | New | Game, on 2 January, in Full: next to a civilian, "Assassinate" no longer shows and "Steal" still does; soldiers as always. Smart, aiming a pistol at one, and landing on one with the button held: simulated. Explosions and darts can still reach them |
+| Crouch with A or X got in the way while running or after a jump, and your own crouch button | Corrected, new | Simulated. With a real controller: pending |
 | Everybody brought by the menu fought like a line soldier with sword and pistol | Corrected | Game, on 2 January: brutes with their axe on both sides, gunners with their musket. The log of the game gives each one his own class. The other characters, one by one: simulated |
 | The game closed on the way to the main menu, at `ACC.exe+919F7E`, with five people brought by the menu still around | Cause not confirmed | Once, in the menus of the game itself. In the next game, after **Everyone leaves**, it went back well. Until it is known, use it before leaving |
 | The look of the Morrigan | New | Game: sails, figureheads and wheels, changed from land with no restart. Not every one of them has been looked at |
@@ -48,8 +51,11 @@
 
 ## Español
 
-| Qué | Estado en la revisión 36 | Prueba |
+| Qué | Estado en la revisión 38 | Prueba |
 | --- | --- | --- |
+| El barco se paró en una misión, antes de su última batalla, hasta apagar la capucha (un aviso) | Mitigado, esa misión por ver | Aquí no se ha repetido, y nadie ha jugado aún esa misión con la R38. El registro enseñaba que, con la capucha en Auto, el mod le llevaba las manos a ella un segundo después de coger el timón. Juego, el 2 de enero: unos cinco minutos navegando, y el mod no hizo nada con la capucha ni la pañoleta al timón. Todos los modos: simulado |
+| Ataques a civiles, sobre todo al caer | Nuevo | Juego, el 2 de enero, en Completa: junto a un civil ya no sale «Asesinar» y sí «Robar»; los soldados, como siempre. Inteligente, apuntar con la pistola a uno y caer sobre uno con el botón mantenido: simulado. Las explosiones y los dardos todavía pueden alcanzarlos |
+| Agacharse con A o X estorbaba al correr o después de un salto, y tu propio botón de agacharse | Corregido, nuevo | Simulado. Con un mando de verdad: por ver |
 | `AC-Rogue-Sharp-Textures.asi`: lo marcan 16 de 65 motores, y Nexus Mods puso su archivo en cuarentena | Retirado en la R36 | [Qué hace y por qué](../ANTIVIRUS.md#español). Ninguna descarga lo lleva, y el launcher ya no lo instala: simulado. Lo demás funciona sin él |
 | `AC-Rogue-Menu-Pointer.asi`: Nexus Mods retuvo los tres archivos de la R37 que lo llevaban | Retirado en la R37 | [Lo que sabemos](../ANTIVIRUS.md#español). Los menús usan el cursor del juego: en pantalla ancha, la flecha y lo que elige pueden quedar a unos píxeles, y puede verse también el cursor de Windows. El launcher aparta el antiguo al respaldo: simulado |
 | El juego se cerraba a los dos segundos de abrirlo, en `ACC.exe+6E077C`, con el HDR y el HDR automático de Windows | Corregido | En el juego: tres cierres seguidos antes, y ninguno en cuatro sesiones a 4K después, una de 1 h 26 min. El registro dice que Direct3D negó la imagen dos veces en cada una y que el juego siguió. Si con HDR ves raros los colores, cuéntalo |

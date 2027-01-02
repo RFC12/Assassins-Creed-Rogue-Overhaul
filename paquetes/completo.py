@@ -4,7 +4,7 @@ python3 paquetes/completo.py folder-with-AC-Rogue-Templar-Outfit folder-of-arma.
 Stops if the launcher or any part is missing, and opens each zip again to check it."""
 import sys, zipfile, hashlib, pathlib, json, re, subprocess, io
 R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; traje, armados, sale = map(pathlib.Path, sys.argv[1:4]); sale.mkdir(parents=True, exist_ok=True)
-v = (R/'launcher/version.h').read_text(); base = re.search(r'VER_BASE "([^"]+)"', v)[1]; rev = int(re.search(r'VER_REV (\d+)', v)[1]); V = f'{base}-r{rev}'; VP = '2.12.0-r37'; sha = lambda b: hashlib.sha256(b).hexdigest()
+v = (R/'launcher/version.h').read_text(); base = re.search(r'VER_BASE "([^"]+)"', v)[1]; rev = int(re.search(r'VER_REV (\d+)', v)[1]); V = f'{base}-r{rev}'; VP = '2.12.1-r38'; sha = lambda b: hashlib.sha256(b).hexdigest()
 setup = R/'RogueOverhaul-Setup.exe'
 if not setup.is_file() or setup.stat().st_size < 5_000_000: sys.exit('RogueOverhaul-Setup.exe is missing: sh launcher/compila.sh')
 Exe = setup.read_bytes(); assert f'{base} Revision {rev}'.encode() in Exe, 'the launcher is of another version'
@@ -12,7 +12,7 @@ Pl = lambda f: (P/'plugins'/f).read_bytes()
 for f in ('AC-Rogue-Cheats.asi', 'AC-Rogue-Menu-Background.asi'): assert VP.encode() in Pl(f), f + ' is of another version'; assert Pl(f) in Exe, 'the launcher carries another ' + f
 QUE = { # what each file is; the version is the one it was last changed in
  'dinput8.dll': ('Ultimate ASI Loader', 'ThirteenAG', '10.1.4', []), 'AC-Rogue-Cheats.asi': ('Debug menu', 'plugins/gen', VP, ['dinput8.dll']), 'AC-Rogue-Menu-Background.asi': ('Map, HUD and menus', 'plugins/fondo', VP, ['dinput8.dll']),
- 'AC-Rogue-Controller.asi': ('Controllers', 'mando.cpp', '2.12.0-r37', ['dinput8.dll']),
+ 'AC-Rogue-Controller.asi': ('Controllers', 'mando.cpp', '2.12.1-r38', ['dinput8.dll']),
  'AC.Rogue.PatchFix.asi': ('Frame rate and widescreen', 'menus-panoramicos.patch', '3.5.1-dev', ['dinput8.dll']), 'AC-Rogue-Templar-Outfit.asi': ('Templar outfit (experimental)', 'traje', '2.11.0', ['dinput8.dll']), 'RogueOverhaul-Setup.exe': ('Launcher', 'launcher', V, [])}
 def x64(b): o = int.from_bytes(b[0x3c:0x40], 'little'); return b[:2] == b'MZ' and b[o:o+4] == b'PE\0\0' and b[o+4:o+6] == b'\x64\x86'
 def manifiesto(x, perfil):

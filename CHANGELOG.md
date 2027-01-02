@@ -2,6 +2,23 @@
 
 # Changelog
 
+## 2.12.1 R38 (2 January 2027)
+
+Stability & Community Hotfix. Reported and asked for by BigJubs
+
+**Fixed**
+- At the helm, and on the way to it and from it, nothing of the mod touches Shay's hood, neckerchief, clothes or weapons, nor the ship, in any mission. With the hood on Auto his hands went to it a second after taking the helm
+- On a ship, or with the goal of a mission on the map, the mod no longer makes him change what he is doing to move his hood. With Always on, it gives up if the game keeps taking the hood down
+- Crouch with A or X: holding them while running, or after a jump, no longer crouches him
+- The button that brings him down a wall isn't given to the game again after landing, until it is let go
+- A hood the game keeps locked for an outfit is locked again when the hood goes back to the game
+- Shay's attacks no longer pick the allies brought by the menu as their target
+
+**Added**
+- Gameplay page: Protect civilians, in four ways. Shay doesn't pick an innocent person as the target of an attack
+- Crouch with any button, two or three together, or any key; and only while it is held
+- Compatibility page: Recover the original controls, and Campaign safe mode
+
 ## 2.12.0 R37 (2 January 2027)
 
 **Added**

@@ -4,7 +4,7 @@
   <sub>Sponsorship is optional. All public releases stay free. · El apoyo es voluntario. Todas las versiones públicas seguirán siendo gratuitas.</sub>
 </p>
 
-<p align="center"><img src="docs/banner-r37.jpg" alt="Rogue Overhaul" width="100%"></p>
+<p align="center"><img src="docs/banner-r38.jpg" alt="Rogue Overhaul" width="100%"></p>
 
 <h1 align="center">Assassin's Creed Rogue Overhaul</h1>
 
@@ -43,6 +43,8 @@ Un mod gratuito, de un jugador, para Assassin's Creed Rogue en PC. No cambia `AC
 Capturas reales del juego con el mod, a 2560x1080.
 
 <table>
+<tr><td width="50%"><img src="docs/captures/r38-fort.jpg" alt="Capucha y pañoleta en el fuerte"></td><td width="50%"><img src="docs/captures/r38-dock.jpg" alt="En el muelle, con el Morrigan detrás"></td></tr>
+<tr><td width="50%"><img src="docs/captures/r38-storm.jpg" alt="Tormenta en Nueva York"></td><td width="50%"><img src="docs/captures/r38-deck.jpg" alt="En cubierta, camino del camarote"></td></tr>
 <tr><td width="50%"><img src="docs/captures/r37-sails-french.jpg" alt="El Morrigan con velas francesas"></td><td width="50%"><img src="docs/captures/r37-wheel.jpg" alt="Otro timón"></td></tr>
 <tr><td width="50%"><img src="docs/captures/r37-brutes.jpg" alt="Brutos de aliados"></td><td width="50%"><img src="docs/captures/r37-settlement.jpg" alt="Capucha y pañoleta en un asentamiento"></td></tr>
 <tr><td width="50%"><img src="docs/captures/night.jpg" alt="Noche en el bosque"></td><td width="50%"><img src="docs/captures/redcoats.jpg" alt="Dirige una compañía"></td></tr>
@@ -73,6 +75,17 @@ A la izquierda, el juego solo con la parte de pantalla ancha, para que las dos l
 <a name="news"></a>
 
 ## Novedades
+
+**2.12.1, Revisión 38**
+
+- **El timón es del juego.** En todas las misiones, mientras Shay navega o va hacia el timón, el mod no toca su capucha, su ropa, sus armas ni el barco. Lo avisó **BigJubs**.
+- **Protección de civiles.** Shay no elige a un inocente como objetivo de un ataque, y el botón con el que baja de una pared no hace nada más al llegar al suelo. De cuatro formas, en el menú debug, **Jugabilidad**. Lo pidió **BigJubs**.
+- **Agacharse con cualquier botón,** dos a la vez o cualquier tecla, y solo mientras lo mantienes si lo prefieres. A y X ya no lo agachan al correr ni después de un salto.
+- **Recuperar controles originales** y **Modo seguro de campaña,** en el menú debug, **Compatibilidad**.
+
+<p align="center"><img src="docs/captures/r38-civilians-es.jpg" alt="A la izquierda, como en el juego: asesinar. A la derecha, protegido: solo robar" width="1000"></p>
+
+[Qué cambió y por qué](docs/whats-new-r38.md#español)
 
 **2.12.0, Revisión 37**
 
@@ -346,9 +359,9 @@ Para Windows 10 (64 bits) y 11. Para Linux y Steam Deck, mira [docs/linux.md](do
 | Archivo | Para quién |
 | --- | --- |
 | **RogueOverhaul-Setup.exe** | El launcher solo. Instala, actualiza, repara y desinstala |
-| **Rogue-Overhaul-R37-Universal.zip** | El launcher, los archivos para copiar a mano y las guías, todo junto |
-| **Rogue-Overhaul-R37-Manual.zip** | Sin instalador: extráelo y copia lo que trae junto a `ACC.exe` |
-| **Rogue-Overhaul-R37-Update.zip** | Ya tienes la R30 o posterior, puesta a mano. No trae ajustes, así que los tuyos se quedan |
+| **Rogue-Overhaul-R38-Universal.zip** | El launcher, los archivos para copiar a mano y las guías, todo junto |
+| **Rogue-Overhaul-R38-Manual.zip** | Sin instalador: extráelo y copia lo que trae junto a `ACC.exe` |
+| **Rogue-Overhaul-R38-Update.zip** | Ya tienes la R30 o posterior, puesta a mano. No trae ajustes, así que los tuyos se quedan |
 
 Escalar cualquier cosa y el traje templario siguen en pruebas. Se quedan en el [paquete experimental de la R34](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.7-r34) y no forman parte de la R37.
 
@@ -463,6 +476,7 @@ Después de verificar los archivos, abre otra vez el launcher: verás si hay que
 
 | Versión | Qué llegó |
 | --- | --- |
+| **2.12.1** | El timón, para el juego; protección de civiles; agacharse con cualquier botón, y cómo volver a los controles originales |
 | **2.12.0** | Aliados y enemigos con su clase y sus armas, grupos, el aspecto del Morrigan, Vista de Águila, DualSense y DualShock 4 directos, y el juego primero en misiones y escenas |
 | **2.11.9** | Sharp Textures retirado mientras lo revisan |
 | **2.11.8** | El arranque con el HDR automático de Windows, un launcher para el mando y un menú debug que está listo antes |

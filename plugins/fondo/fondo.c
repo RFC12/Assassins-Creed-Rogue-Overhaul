@@ -12,7 +12,7 @@ static int campaignMode; static int tarde=1, falta_, tardando, tardeN; static un
 #include <stdint.h>
 #include <math.h>
 #ifndef VERSION_RO
-#define VERSION_RO "2.12.0-r37"
+#define VERSION_RO "2.12.1-r38"
 #endif
 #include "sombra.h"
 #include "iconos.h"

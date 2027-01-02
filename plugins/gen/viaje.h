@@ -71,13 +71,14 @@ static int puesta(Q h) { return ((int (*)(Q))(*(Q **)h)[0x6f8 / 8])(h) != 1; } /
 /* The game's own gesture, with the hands. It only starts it when he stands still or walks: here it's started right away, and the hood changes when the hands get there instead of waiting for the end */
 static struct { ULONGLONG t; int si, f; } gesto; static int CUANDO = 1300; /* only if something cut the gesture short */
 static int empieza(Q h, int si); /* starts the gesture; 0 if he can't this instant */
-static Q capMia; /* the body the mod put the hood on, 0 when it was not the mod */
-static int ponCap(Q h, int si, int ya) { Q g = 0, y = h - 0x1f0, v; capMia = si ? h : 0; if (!*(volatile B *)(h + 0x155)) { *(volatile B *)(h + 0x155) = 1; nota("Hood unlocked for this outfit"); }
+static Q capMia; /* the body the mod put the hood on, 0 when it was not the mod */ static Q capLlave; /* the outfit whose hood the mod unlocked: it is locked again when the hood is the game's */
+static int ponCap(Q h, int si, int ya) { Q g = 0, y = h - 0x1f0, v; capMia = si ? h : 0; if (!*(volatile B *)(h + 0x155)) { *(volatile B *)(h + 0x155) = 1; capLlave = h; nota("Hood unlocked for this outfit"); }
   (void)g; (void)y; (void)v; if (!ya) { int f = empieza(h, si); if (f < 0) return 0; gesto.t = GetTickCount64(); gesto.si = si; gesto.f = f; return 1; }
   gesto.t = 0; return ((B (*)(Q, B, B, B))(*(Q **)h)[(si ? 0x710 : 0x708) / 8])(h, 1, 1, 0); }
 static int empieza(Q h, int si) { Q g = 0, y = h - 0x1f0, v, o = 0, l = 0; int fue; if (leeq(y, &v) && v) g = ((Q (*)(Q, int))(*(Q **)y)[0x90 / 8])(y, 0x4b); if (!g) return -1; /* in the air: later */
   ((B (*)(Q))(*(Q **)g)[(si ? 0x10 : 0) / 8])(g); fue = ((B (*)(Q))(*(Q **)g)[(si ? 0x18 : 8) / 8])(g);
-  if (!fue && leeq(g - 0x80, &o) && o && leeq(o + 0x1028, &l) && l && leeq(l + 0x20, &l) && l) { ((void (*)(Q, int))D(33))(l + 0x48, 0x1d); fue = 2 * ((B (*)(Q))(*(Q **)g)[(si ? 0x18 : 8) / 8])(g); } /* running, it doesn't ask by itself: asked for him */
+  /* Never on a ship nor with a goal of a mission on the map: this tells his body to change what it is doing, and there the story may be counting on it */
+  if (!fue && !hayObj && !(leeq((Q)persona() + 0x18, &v) && v) && leeq(g - 0x80, &o) && o && leeq(o + 0x1028, &l) && l && leeq(l + 0x20, &l) && l) { ((void (*)(Q, int))D(33))(l + 0x48, 0x1d); fue = 2 * ((B (*)(Q))(*(Q **)g)[(si ? 0x18 : 8) / 8])(g); } /* running, it doesn't ask by itself: asked for him */
 #ifdef LAB
   nota("gesture %d: %d", si, fue);
 #endif
@@ -106,7 +107,12 @@ static void motivos(Q c, ULONGLONG t) { static ULONGLONG tl, tq, tn, barco_; sta
   if (t - tn > 350) { tn = t; if (r && visto(c)) moT[4] = t; if (z && hayEnemigo(c, t - moT[5] < 1200 ? 20 : 15)) moT[5] = t; } if (humoCerca(c)) moT[6] = t; }
 static int moCuales(ULONGLONG t, const int *T) { int i, r = 0; for (i = 0; i < MO_N; i++) if (T[i] >= 0 && quiero[T[i]] && moDura(i, t)) r |= 1 << i; return r; }
 static const int MO_CAP[MO_N] = { T_CPEL, T_CCOR, T_CESC, T_CAGA, T_CVIS, T_CCER, T_CHUM }, MO_PAN[MO_N] = { T_PPEL, T_PCOR, T_PESC, T_PAGA, T_PVIS, T_PCER, -1 };
-static void cuidaCap(Q c) { static ULONGLONG tl, tMal, tGesto; static int antesQ = -1; int trig; ULONGLONG t = GetTickCount64(); int q, esc; Q h; motivos(c, t); if (GetAsyncKeyState(VK_RBUTTON) & 0x8000) tApunta = t; if (sinCapucha()) { if (t - tl < 45) return; tl = t; mano = 0; antesQ = -1; gesto.t = 0; if ((h = cap(c)) && puesta(h)) ((B (*)(Q, B, B, B))(*(Q **)h)[0x708 / 8])(h, 1, 1, 0); return; } if (((!capucha || capucha == 4) && mano != 1 && !(capucha == 4 && mano)) || t - tl < 45) return;
+static void capCierra(Q c) { Q h; if (!capLlave || !(h = cap(c))) return; if (h == capLlave) { if (puesta(h)) return; *(volatile B *)(h + 0x155) = 0; nota("Hood locked again for this outfit, as the game had it"); } capLlave = 0; }
+static void cuidaCap(Q c) { static ULONGLONG tl, tMal, tGesto; static int antesQ = -1; int trig; ULONGLONG t = GetTickCount64(); int q, esc; Q h; 
+  /* The helm goes before everything here, scenes and "always" too: nothing is changed, and a gesture half asked for is forgotten, not finished */
+  if (proMar() || (proF.hay & NU_SEGURO)) { gesto.t = 0; tl = t; if (proF.hay & NU_SEGURO) capCierra(c); return; }
+  motivos(c, t); if (GetAsyncKeyState(VK_RBUTTON) & 0x8000) tApunta = t;
+  if (!capucha && !mano) capCierra(c); if (sinCapucha()) { if (t - tl < 45) return; tl = t; mano = 0; antesQ = -1; gesto.t = 0; if ((h = cap(c)) && puesta(h)) ((B (*)(Q, B, B, B))(*(Q **)h)[0x708 / 8])(h, 1, 1, 0); return; } if (((!capucha || capucha == 4) && mano != 1 && !(capucha == 4 && mano)) || t - tl < 45) return;
 #ifdef LAB
   if (!labAuto) return; /* the lab moves it by hand */
 #endif
@@ -122,6 +128,8 @@ static void cuidaCap(Q c) { static ULONGLONG tl, tMal, tGesto; static int antesQ
   /* Seen in the game: he ran, stopped to aim, and in the middle of it his hands went to the hood; and with short runs, up and down every second. While he aims, and a moment after, his hands stay on the weapon;
      and it never goes down right after going up. Crouching always puts it on at once, and so does whatever is done by hand */
   if (!mano && !esc && !(q && agachado) && (HACE(tApunta, 1500) || (!q && HACE(tGesto, 4000)))) return; tGesto = t;
+  /* If the game keeps taking it down, it has a reason: three times in two seconds and it is left alone for ten */
+  if (!mano && capucha == 2) { static ULONGLONG t1, calla; static int nv; if (t < calla) return; if (t - t1 > 2000) { t1 = t; nv = 0; } if (++nv > 3) { calla = t + 10000; nv = 0; nota("Hood: the game wants it down here, left alone for a while"); return; } }
   { static int nn, uq = -1; if (nn < 80 && uq != q * 2 + esc) { uq = q * 2 + esc; nn++; nota("hood %s: reasons %d, scene %d, hand %d", q ? "up" : "down", trig, esc, mano); } } if (ponCap(h, q, esc || (capucha == 2 && !mano))) tMal = 0; else if (!tMal) tMal = t; else if (t - tMal > 250) { ponCap(h, q, 1); tMal = 0; } } /* hanging from a wall he has no free hands */
 
 static int escondido(Q c) { unsigned v[16]; return estados(c, v) && v[0] >> 7 & 1; } /* in a bush, a haystack...: seen in game, on when going in and off when coming out */

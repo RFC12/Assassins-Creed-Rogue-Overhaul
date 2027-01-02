@@ -76,8 +76,11 @@ static int ESGENTE(const Op *p) { int k; for (k = 0; k < NGENTE_I; k++) if (GENT
 #define OPGRUPO (&TROPA[0])
 static Op COSAS[] = { { N_MONEY, D_GIVE, DAR, 0, 0, "obj1", CANT, 7, 2 }, { N_WOOD, D_GIVE, DAR, 0, 1, "obj50", CANT, 7, 1 }, { N_METAL, D_GIVE, DAR, 0, 2, "obj51", CANT, 7, 1 }, { N_CLOTH, D_GIVE, DAR, 0, 3, "obj52", CANT, 7, 1 }, { N_STONE, D_GIVE, DAR, 0, 4, "obj53", CANT, 7, 1 }, { N_TOBACCO, D_GIVE, DAR, 0, 5, "obj54", CANT, 7, 1 } };
 /* the crouch button, with the name of each controller; the last one is off */
-static const wchar_t *STANCE_NAMES[]={L"B",L"A",L"X",L"LT",L"RT + R3",L"-"}, *AGA_TECLA[]={L"Ctrl",L"C"};
-static Op AJUSTES[] = { { N_LANG, D_LANG, CONF, SINJUEGO, 0, 0, NULL, NI + 1, 0 }, { N_BUT, D_BUT, CONF, SINJUEGO, 0, 0, BOT, 5, 0 }, { N_MAP, D_MAP, CONF, SINJUEGO, 0, 0, BOT, 4, 2 }, { N_KEY, D_KEY, TOMA, SINJUEGO, 1 }, { N_PAD, D_PAD, TOMA, SINJUEGO, 2 }, { N_CROUCH,D_CROUCH,CONF,SINJUEGO,0,0,STANCE_NAMES,6,0 },{PAUSE18,TIP18,CONF,SINJUEGO,0,0,0,2,1},{COLOR18,TIP18,CONF,SINJUEGO,0,0,0,2,1}, { N_GLANG, D_GLANG, CONF, SINJUEGO, 0, 0, NULL, NI, 0 }, { N_EXIT, D_EXIT, ACC, SINJUEGO, 0, "@salir" }, { N_CROUCHK, D_CROUCHK, CONF, SINJUEGO, 0, 0, AGA_TECLA, 2, 0 }};
+static const wchar_t *STANCE_NAMES[]={L"B",L"A",L"X",L"LT",L"RT + R3",L"-",L"?"}, *AGA_TECLA[]={L"Ctrl",L"C"};
+static Op AJUSTES[] = { { N_LANG, D_LANG, CONF, SINJUEGO, 0, 0, NULL, NI + 1, 0 }, { N_BUT, D_BUT, CONF, SINJUEGO, 0, 0, BOT, 5, 0 }, { N_MAP, D_MAP, CONF, SINJUEGO, 0, 0, BOT, 4, 2 }, { N_KEY, D_KEY, TOMA, SINJUEGO, 1 }, { N_PAD, D_PAD, TOMA, SINJUEGO, 2 }, { N_CROUCH,D_CROUCH,CONF,SINJUEGO,0,0,STANCE_NAMES,7,0 },{PAUSE18,TIP18,CONF,SINJUEGO,0,0,0,2,1},{COLOR18,TIP18,CONF,SINJUEGO,0,0,0,2,1}, { N_GLANG, D_GLANG, CONF, SINJUEGO, 0, 0, NULL, NI, 0 }, { N_EXIT, D_EXIT, ACC, SINJUEGO, 0, "@salir" }, { N_CROUCHK, D_CROUCHK, CONF, SINJUEGO, 0, 0, AGA_TECLA, 2, 0 }};
+#define OPAGAP (&JUGA[2])
+#define OPAGAK (&JUGA[3])
+#define OPAGAM (&JUGA[4]) /* protepag.h */
 #define OPAGATEC (&AJUSTES[10])
 #define OPSIGILO (&SHAY[8])
 #define OPIDIOMA (&AJUSTES[8])
@@ -97,13 +100,13 @@ typedef struct { const wchar_t *const *n; Op *o; int k; } Cat;
 #include "protepag.h"
 #define OPTRIPU (&NAVE[3])
 static Cat CATS[] = { C_(C_SHAY, SHAY), C_(C_GEAR, ROPERO), C_(C_HOOD, CAPA), C_(N_SCARF, PANU), C_(C_BOTO, BOTO), C_(C_DEBU, DEBU), C_(C_AUDI, AUDI), C_(C_SHIP, BARCO), C_(C_NAVE, NAVE), C_(C_PEOPLE, PERSONAS), C_(C_TROPA, TROPA), C_(C_AGUI, VISTA), C_(C_MAPA, MAPAP), C_(C_WORLD, MUNDO), C_(C_TRAVEL, VIAJE), C_(C_ITEMS, COSAS), C_(C_STATS, DATOS),
- C_(C_MANDO, MANDO), C_(C_PALOS, PALOS), C_(C_PROT, PROTE), C_(C_SETTINGS, AJUSTES) };
+ C_(C_MANDO, MANDO), C_(C_PALOS, PALOS), C_(C_JUGA, JUGA), C_(C_COMP, COMPA), C_(C_PROT, PROTE), C_(C_SETTINGS, AJUSTES) };
 #define NC ((int)(sizeof CATS / sizeof *CATS))
 /* Editions: [Menu] Edition = 1 Light, 2 Standard, 3 Experimental. Not written: Standard. The options never move from their place in the lists: the ones that aren't in an edition are just not shown, and what they turn on doesn't start */
 static const char *const EDI_N[] = { "?", "Light", "Standard", "Experimental" };
 static int hayTraje; /* the plugin of the Templar outfit is there */
-static int opVe(const Op *o) { if (o->tipo == SINO && o->t == T_TRAJE) return hayTraje; if (!mdHay && ESMANDO(o) && o != MANDO) return 0; if (edicion < 3 && o->tipo == SINO && o->t == T_TREPA) return 0; if (!EXPERI && o == OPTRIPU) return 0; if (o == OPUNA && !(EXPERI && unaHay)) return 0; if (o == &MANDO[11] && MANDO[4].val != 1) return 0; if (o == OPSO && !soHay) return 0; if ((o == OPSO + 1 || o == OPSO + 2) && !(soHay && soV == SO_SUYO)) return 0; if (o == OPCUCH && falta[144]) return 0; if (!vistaVe(o)) return 0; if (edicion < 2 && (o == OPSIGILO || o == &AJUSTES[5] || o == OPAGATEC || o == OPCARA || o == &ROPERO[5] || o == OPROPADE || (o->tipo == SINO && (o->t == T_ROT || o->t == T_CAGA || o->t == T_PAGA || o->t == T_ROJA)))) return 0; return 1; }
-static int catVe(int c) { if (CATS[c].o == AUDI && !auSi) return 0; return CATS[c].o == PALOS ? edicion > 1 && mdHay > 0 : edicion > 1 || (CATS[c].o != PERSONAS && CATS[c].o != TROPA && CATS[c].o != MANDO); }
+static int opVe(const Op *o) { if (o->tipo == SINO && o->t == T_TRAJE) return hayTraje; if (o->tipo == SINO && o->t == T_CTIM) return 0; /* since the R38 nothing is changed at the helm */ if (!mdHay && ESMANDO(o) && o != MANDO) return 0; if (edicion < 3 && o->tipo == SINO && o->t == T_TREPA) return 0; if (!EXPERI && o == OPTRIPU) return 0; if (o == OPUNA && !(EXPERI && unaHay)) return 0; if (o == &MANDO[11] && MANDO[4].val != 1) return 0; if (o == OPSO && !soHay) return 0; if ((o == OPSO + 1 || o == OPSO + 2) && !(soHay && soV == SO_SUYO)) return 0; if (o == OPCUCH && falta[144]) return 0; if (!vistaVe(o)) return 0; if (edicion < 2 && (o == OPSIGILO || o == &AJUSTES[5] || o == OPAGATEC || o == OPAGAP || o == OPAGAK || o == OPAGAM || o == OPCARA || o == &ROPERO[5] || o == OPROPADE || (o->tipo == SINO && (o->t == T_ROT || o->t == T_CAGA || o->t == T_PAGA || o->t == T_ROJA)))) return 0; return 1; }
+static int catVe(int c) { if (CATS[c].o == AUDI && !auSi) return 0; if (CATS[c].o == JUGA) return edicion > 1; return CATS[c].o == PALOS ? edicion > 1 && mdHay > 0 : edicion > 1 || (CATS[c].o != PERSONAS && CATS[c].o != TROPA && CATS[c].o != MANDO); }
 static int catN(int c) { int i, n = 0; for (i = 0; i < CATS[c].k; i++) n += opVe(CATS[c].o + i); return n; }
 static int filaDe(int c, int i) { int j, n = 0; for (j = 0; j < i; j++) n += opVe(CATS[c].o + j); return n; } /* the row where option i is drawn */
 static int opDe(int c, int r) { int i; for (i = 0; i < CATS[c].k; i++) if (opVe(CATS[c].o + i) && !r--) return i; return -1; } /* and the option of a row */

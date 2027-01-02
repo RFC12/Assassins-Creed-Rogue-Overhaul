@@ -16,7 +16,7 @@
 
 **To change the last three:** debug menu, **Buttons**. Choose the row and press what you want: any key, a button or the wheel of the mouse, or one to three buttons of the controller. Esc cancels, and so does waiting nine seconds. Left puts the usual one back, and left again leaves it without any. A tap of the D-pad is still the one of the game.
 
-You can change the menu key and the crouch button in **Settings** and **Crouch**, in the debug menu. The hood and the neckerchief also go up by themselves when he crouches, runs, fights or is seen; each reason has its own switch.
+You can change the menu key in **Settings**. **Gameplay** has the crouch button: one of the list, your own (one held, or two or three together), any key, and crouched only while it is held. The hood and the neckerchief also go up by themselves when he crouches, runs, fights or is seen; each reason has its own switch.
 
 ## The launcher
 
@@ -52,6 +52,6 @@ You can change the menu key and the crouch button in **Settings** and **Crouch**
 
 **Para cambiar las tres últimas:** menú debug, **Controles**. Elige la fila y pulsa lo que quieras: una tecla, un botón o la rueda del ratón, o de uno a tres botones del mando. Esc cancela, y también esperar nueve segundos. Izquierda pone la de siempre, y otra vez la deja sin ninguna.
 
-La tecla del menú y el botón de agacharse se cambian en el menú debug. La capucha y la pañoleta también suben solas al agacharse, correr, pelear o ser visto, con un interruptor para cada motivo.
+La tecla del menú se cambia en **Ajustes**. En **Jugabilidad** está el botón de agacharse: uno de la lista, el tuyo (uno mantenido, o dos o tres juntos), cualquier tecla, y agachado solo mientras lo mantienes. La capucha y la pañoleta también suben solas al agacharse, correr, pelear o ser visto, con un interruptor para cada motivo.
 
 En el launcher, los botones de tu mando salen dibujados abajo. View / Share cambia entre ventana y pantalla completa.

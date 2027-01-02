@@ -4,7 +4,7 @@
   <sub>Sponsorship is optional. All public releases stay free. · El apoyo es voluntario. Todas las versiones públicas seguirán siendo gratuitas.</sub>
 </p>
 
-<p align="center"><img src="docs/banner-r37.jpg" alt="Rogue Overhaul" width="100%"></p>
+<p align="center"><img src="docs/banner-r38.jpg" alt="Rogue Overhaul" width="100%"></p>
 
 <h1 align="center">Assassin's Creed Rogue Overhaul</h1>
 
@@ -43,6 +43,8 @@ A free single-player mod for Assassin's Creed Rogue on PC. It does not change `A
 Real captures of the game with the mod, at 2560x1080.
 
 <table>
+<tr><td width="50%"><img src="docs/captures/r38-fort.jpg" alt="Hood and neckerchief in the fort"></td><td width="50%"><img src="docs/captures/r38-dock.jpg" alt="On the dock, with the Morrigan behind"></td></tr>
+<tr><td width="50%"><img src="docs/captures/r38-storm.jpg" alt="Storm in New York"></td><td width="50%"><img src="docs/captures/r38-deck.jpg" alt="On deck, on the way to the cabin"></td></tr>
 <tr><td width="50%"><img src="docs/captures/r37-sails-french.jpg" alt="The Morrigan with French sails"></td><td width="50%"><img src="docs/captures/r37-wheel.jpg" alt="Another wheel at the helm"></td></tr>
 <tr><td width="50%"><img src="docs/captures/r37-brutes.jpg" alt="Brutes as allies"></td><td width="50%"><img src="docs/captures/r37-settlement.jpg" alt="Hood and neckerchief in a settlement"></td></tr>
 <tr><td width="50%"><img src="docs/captures/night.jpg" alt="Night in the woods"></td><td width="50%"><img src="docs/captures/redcoats.jpg" alt="Lead a company"></td></tr>
@@ -73,6 +75,17 @@ Left, the game with only the ultrawide part, so that both fill the same screen. 
 <a name="news"></a>
 
 ## What's New
+
+**2.12.1, Revision 38**
+
+- **The helm is the game's.** In every mission, while Shay steers or goes to the helm, the mod leaves his hood, his clothes, his weapons and the ship alone. Reported by **BigJubs**.
+- **Protect civilians.** Shay doesn't pick an innocent person as the target of an attack, and the button that brings him down a wall does nothing else once he lands. Four ways, in the debug menu, **Gameplay**. Asked for by **BigJubs**.
+- **Crouch with any button,** two together or any key, and only while it is held if you prefer. A and X no longer crouch him while he runs or after a jump.
+- **Recover the original controls** and a **Campaign safe mode,** in the debug menu, **Compatibility**.
+
+<p align="center"><img src="docs/captures/r38-civilians-en.jpg" alt="Left, as in the game: assassinate. Right, protected: only steal" width="1000"></p>
+
+[What changed and why](docs/whats-new-r38.md)
 
 **2.12.0, Revision 37**
 
@@ -346,9 +359,9 @@ For Windows 10 (64-bit) and 11. For Linux and Steam Deck, see [docs/linux.md](do
 | File | For whom |
 | --- | --- |
 | **RogueOverhaul-Setup.exe** | The launcher on its own. It installs, updates, repairs and removes |
-| **Rogue-Overhaul-R37-Universal.zip** | The launcher, the files to copy by hand and the guides, all in one |
-| **Rogue-Overhaul-R37-Manual.zip** | No installer: extract it and copy what is inside next to `ACC.exe` |
-| **Rogue-Overhaul-R37-Update.zip** | You already have R30 or later installed by hand. It has no settings files, so yours stay |
+| **Rogue-Overhaul-R38-Universal.zip** | The launcher, the files to copy by hand and the guides, all in one |
+| **Rogue-Overhaul-R38-Manual.zip** | No installer: extract it and copy what is inside next to `ACC.exe` |
+| **Rogue-Overhaul-R38-Update.zip** | You already have R30 or later installed by hand. It has no settings files, so yours stay |
 
 Climbing anything and the Templar outfit are still being tested. They stay in the [experimental package of R34](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.7-r34) and are not part of R37.
 
@@ -463,6 +476,7 @@ After verifying the files, open the launcher again: it shows whether anything ha
 
 | Version | What came |
 | --- | --- |
+| **2.12.1** | The helm left to the game, protection for civilians, crouching with any button, and a way back to the original controls |
 | **2.12.0** | Allies and enemies with their own class and weapons, squads, the look of the Morrigan, Eagle Vision, DualSense and DualShock 4 directly, and the game first in missions and scenes |
 | **2.11.9** | Sharp Textures withdrawn while it is reviewed |
 | **2.11.8** | The start with Windows Auto HDR, a launcher for the controller, and a debug menu that is ready sooner |

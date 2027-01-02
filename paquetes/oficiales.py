@@ -3,10 +3,10 @@
 Stops if any part is missing or of another version, and opens each zip again to check it."""
 import sys, zipfile, hashlib, pathlib, json, re
 R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; G = P/'plugins'; sale = pathlib.Path(sys.argv[1]); sale.mkdir(parents=True, exist_ok=True)
-h = (R/'launcher/version.h').read_text(); base = re.search(r'VER_BASE "([^"]+)"', h)[1]; rev = int(re.search(r'VER_REV (\d+)', h)[1]); V = f'{base}-r{rev}'; VP = '2.12.0-r37'; N = f'Rogue-Overhaul-R{rev}'; sha = lambda b: hashlib.sha256(b).hexdigest()
+h = (R/'launcher/version.h').read_text(); base = re.search(r'VER_BASE "([^"]+)"', h)[1]; rev = int(re.search(r'VER_REV (\d+)', h)[1]); V = f'{base}-r{rev}'; VP = '2.12.1-r38'; N = f'Rogue-Overhaul-R{rev}'; sha = lambda b: hashlib.sha256(b).hexdigest()
 exe = (R/'RogueOverhaul-Setup.exe').read_bytes(); assert f'{base} Revision {rev}'.encode() in exe, 'the launcher is of another version'
 QUE = {'dinput8.dll': ('Ultimate ASI Loader, by ThirteenAG', '10.1.4'), 'AC-Rogue-Compatibility.asi': ('Protection of the start', '2.11.8-r35'), 'AC-Rogue-Cheats.asi': ('Debug menu', VP), 'AC-Rogue-Menu-Background.asi': ('Map, HUD and menus', VP),
- 'AC-Rogue-Controller.asi': ('Controllers: DualSense and DualShock 4 read directly, and reconnecting', '2.12.0'), 'AC.Rogue.PatchFix.asi': ('Widescreen and frame rate, from PatchFix by PlayDay', '3.5.1'), 'RogueOverhaul-Setup.exe': ('Launcher', V)}
+ 'AC-Rogue-Controller.asi': ('Controllers: DualSense and DualShock 4 read directly, and reconnecting', '2.12.1'), 'AC.Rogue.PatchFix.asi': ('Widescreen and frame rate, from PatchFix by PlayDay', '3.5.1'), 'RogueOverhaul-Setup.exe': ('Launcher', V)}
 assert not any('Sharp' in p.name or 'Menu-Pointer' in p.name for p in P.rglob('*')), 'withdrawn, under review' # nitidez.c and puntero.c stay, their plugins do not travel
 asi = sorted(f.name for f in G.glob('*.asi')); assert set(asi) == {q for q in QUE if q.endswith('.asi')}, asi
 for f in asi:
