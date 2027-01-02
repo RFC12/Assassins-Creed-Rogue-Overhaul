@@ -28,15 +28,17 @@ What each download carries, what the antivirus engines say about it today, and h
 | --- | --- | --- |
 | `dinput8.dll` | [0 of 68](https://www.virustotal.com/gui/file/c4248c3cf49f2647d15a32d546cd30bfb5f572e5c95c80e62b0389baf8920d68) | |
 | `AC-Rogue-Compatibility.asi` | [0 of 70](https://www.virustotal.com/gui/file/b9dd849bd5a1ac01a70f9ab6009c9ae14667101ad462af7b68d45f5ef1c010e2) | |
-| `AC-Rogue-Controller.asi`, new in R38 | Not analysed there yet | The one of R37 had [1 of 69](https://www.virustotal.com/gui/file/8a1ad77e1830e7ec247673ad13c497c3fb8f1296f45c9b1f21bbe7fd9887c474), Microsoft `Wacatac.B!ml` |
+| `AC-Rogue-Controller.asi`, new in R38 | [None inside Standard R38, on 2 January](https://www.virustotal.com/gui/file/a9eb08b7ca27d33a9bbb2e9c88ec785c6b35a34dffee2167f44fa61755d4d74b) | The one of R37 had [1 of 69](https://www.virustotal.com/gui/file/8a1ad77e1830e7ec247673ad13c497c3fb8f1296f45c9b1f21bbe7fd9887c474), Microsoft `Wacatac.B!ml` |
 | `AC.Rogue.PatchFix.asi` | [0 of 69](https://www.virustotal.com/gui/file/805b30615d38486461cc2f7ecee873df91bafa099d2e1b6da4dcb200b226d87f) | |
 | `AC-Rogue-Red-Blades.asi` | [0 of 57](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826) | |
 | `AC-Rogue-Templar-Outfit.asi` | [0 of 69](https://www.virustotal.com/gui/file/acfba77b43b5f366f67aa8d8d775a8e7d0a971602d47590dbfd24c7937dcbd9f) | |
-| `AC-Rogue-Cheats.asi`, new in R38 | Not analysed there yet | The one of R37 had [none](https://www.virustotal.com/gui/file/1a05726e9b931c3982f6f011901e0b0e5539477ce04fafdcc4004cc16102ee93) |
-| `AC-Rogue-Menu-Background.asi`, new in R38 | Not analysed there yet | The one of R37 had [none](https://www.virustotal.com/gui/file/bc1615ff16ea65aba8850e947020b4636fd974ef2487befb7cfa1b25d04ac93a) |
+| `AC-Rogue-Cheats.asi`, new in R38 | [None inside Standard R38, on 2 January](https://www.virustotal.com/gui/file/a9eb08b7ca27d33a9bbb2e9c88ec785c6b35a34dffee2167f44fa61755d4d74b) | The one of R37 had [none](https://www.virustotal.com/gui/file/1a05726e9b931c3982f6f011901e0b0e5539477ce04fafdcc4004cc16102ee93) |
+| `AC-Rogue-Menu-Background.asi`, new in R38 | [None inside Standard R38, on 2 January](https://www.virustotal.com/gui/file/a9eb08b7ca27d33a9bbb2e9c88ec785c6b35a34dffee2167f44fa61755d4d74b) | The one of R37 had [none](https://www.virustotal.com/gui/file/bc1615ff16ea65aba8850e947020b4636fd974ef2487befb7cfa1b25d04ac93a) |
 | **`AC-Rogue-Menu-Pointer.asi`**, withdrawn | [1 of 70](https://www.virustotal.com/gui/file/4ecd9de7d1098ca99a7fc3ac80597c32bdf0a09660898ce00705a775b746ea8f), on 29 December | Bkav Pro. Inside the held files, 6: see below |
 | **`AC-Rogue-Sharp-Textures.asi`** | **[16 of 65](https://www.virustotal.com/gui/file/0091d635d4bdbf60f0cefe92c1615e61e164008fff78a99d1165d179b05c4a60)** | BitDefender, ESET, Microsoft, Sophos, Symantec and others |
 | `RogueOverhaul-Setup.exe`, R38 | Not analysed there yet | It carries neither of the two withdrawn |
+
+The five packages of R38 on Nexus Mods, on 2 January: [Standard](https://www.virustotal.com/gui/file/a9eb08b7ca27d33a9bbb2e9c88ec785c6b35a34dffee2167f44fa61755d4d74b), [Light](https://www.virustotal.com/gui/file/94e1db0d4a0d6a18d64985cff603c83f2d3d419707bdef18c3eb2fa764a91181), [Visual only](https://www.virustotal.com/gui/file/323e7205701e706ba3b8f3a56e72d9d0a810cad36dc5f937c2d65168e1b882b9), [Debug menu](https://www.virustotal.com/gui/file/29c915ce6c554afdc1c2d95ac520d153d743b121516ef3931fc07e350d8c4cd3) and [Update](https://www.virustotal.com/gui/file/f2f686e3d1f61aff7f03aec3c8c8b3b12b52b529a9df33aea9bcf0ae48390905). No engine flags any of them.
 
 These numbers change: the same Sharp textures file had 3 of 69 on 29 December. The links show the ones of today. The `!ml` at the end of a Microsoft name means that an automatic model made the decision.
 
@@ -141,6 +143,8 @@ Lo que dice VirusTotal de cada archivo está en [la tabla de arriba](#what-virus
 ### Los dos retirados
 
 **El puntero de los menús.** `AC-Rogue-Menu-Pointer.asi` sale de un solo archivo, [`puntero.c`](puntero.c). En los menús ponía la flecha justo donde está el puntero de Windows, elegía en su punta y escondía el segundo cursor. Para eso cambia dos funciones del juego en la memoria. Lee su `.ini`, escribe su `.log` y no tiene con qué conectarse a internet.
+
+Los cinco paquetes de la R38 en Nexus Mods, el 2 de enero: ningún motor marca ninguno ([Standard](https://www.virustotal.com/gui/file/a9eb08b7ca27d33a9bbb2e9c88ec785c6b35a34dffee2167f44fa61755d4d74b)).
 
 El 2 de enero, Nexus Mods retuvo Standard, Visual only y Update de la R37, y dejó pasar Light y el menú debug. En VirusTotal, Standard tenía 6 de 66 y Visual only 6 de 67: Avast, AVG, Avira, Bkav Pro, Cynet y WithSecure. Light no tenía ninguno. El puntero es lo que llevan los tres y no los otros dos, y Bkav les da el mismo nombre a los paquetes y al puntero. Los mismos tres archivos sin él pasaron el análisis de Nexus Mods ese mismo día. Eso lo señala, pero no podemos asegurarlo, y no decimos que los avisos sean un error.
 
