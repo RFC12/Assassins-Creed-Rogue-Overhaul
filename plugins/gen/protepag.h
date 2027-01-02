@@ -2,7 +2,7 @@
 #define PRINFO 42
 static Op PROTE[] = { { N_PRA, D_PRA, PRINFO, SINJUEGO }, { N_PR0, D_PR0, CONF, SINJUEGO, 0, 0, 0, 2, 1 }, { N_PR1, D_PR1, CONF, SINJUEGO, 1, 0, 0, 2, 1 }, { N_PR2, D_PR2, CONF, SINJUEGO, 2, 0, 0, 2, 1 }, { N_PR3, D_PR3, CONF, SINJUEGO, 3, 0, 0, 2, 1 }, { N_PR4, D_PR4, CONF, SINJUEGO, 4, 0, 0, 2, 1 }, { N_PR5, D_PR5, CONF, SINJUEGO, 5, 0, 0, 2, 1 }, { N_PR6, D_PR6, CONF, SINJUEGO, 6, 0, 0, 2, 1 }, { N_PR7, D_PR7, CONF, SINJUEGO, 7, 0, 0, 2, 1 } };
 /* who is left alone (civil.h), and how to go back to the game as it came */
-static Op JUGA[] = { { N_CIV, D_CIV, CONF, SINJUEGO, 0, 0, 0, CI_N, CI_LISTA }, { N_CIA, D_CIA, CONF, SINJUEGO, 1, 0, 0, 2, 0 }, { N_AGPA, D_AGPA, TOMA, SINJUEGO, 10 }, { N_AGKE, D_AGKE, TOMA, SINJUEGO, 9 }, { N_AGMA, D_AGMA, CONF, SINJUEGO, 0, 0, 0, 2, 0 } };
+static Op JUGA[] = { { N_CIV, D_CIV, CONF, SINJUEGO, 0, 0, 0, CI_N, CI_TODO }, { N_CIA, D_CIA, CONF, SINJUEGO, 1, 0, 0, 2, 0 }, { N_AGPA, D_AGPA, TOMA, SINJUEGO, 10 }, { N_AGKE, D_AGKE, TOMA, SINJUEGO, 9 }, { N_AGMA, D_AGMA, CONF, SINJUEGO, 0, 0, 0, 2, 0 } };
 #define ESJUGA(o) ((o) == JUGA || (o) == JUGA + 1)
 static Op COMPA[] = { { N_REC, D_REC, ACC, SINJUEGO, 0, "@recupera" }, { N_SEG, D_SEG, CONF, SINJUEGO, 0, 0, 0, 2, 0 } };
 #define OPSEG (&COMPA[1])

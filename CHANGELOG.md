@@ -15,7 +15,7 @@ Stability & Community Hotfix. Reported and asked for by BigJubs
 - Shay's attacks no longer pick the allies brought by the menu as their target
 
 **Added**
-- Gameplay page: Protect civilians, in four ways. Shay doesn't pick an innocent person as the target of an attack
+- Gameplay page: Protect civilians, in four ways: full as it comes, smart and while climbing still experimental. Shay doesn't pick an innocent person as the target of an attack
 - Crouch with any button, two or three together, or any key; and only while it is held
 - Compatibility page: Recover the original controls, and Campaign safe mode
 

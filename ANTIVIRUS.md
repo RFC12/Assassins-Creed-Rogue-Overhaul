@@ -67,9 +67,9 @@ It has not changed since revision 29. For both, the file built from today's sour
 **1. That you have ours.** In PowerShell, `Get-FileHash .\plugins\AC-Rogue-Cheats.asi`. The packages of Nexus Mods bring a `SHA256SUMS.txt`, and so does each release of GitHub. Those of R38:
 
 ```
-473cf64cb6b9b97d5aaa2d1ce1181e718195252a62d5f90bfc9907428344eba1  RogueOverhaul-Setup.exe
+c113ce61274a5bd74b7dfbaf3a273a9af273d05e36b64b4e0a687448d72d9214  RogueOverhaul-Setup.exe
 c4248c3cf49f2647d15a32d546cd30bfb5f572e5c95c80e62b0389baf8920d68  dinput8.dll
-20189e2dc558143c1d44f30119388c284a6a9aba3d5de989408e4059b3c13302  AC-Rogue-Cheats.asi
+d2cec5e933b27c0168d31b8f749fcd0a279588593f0c18efae101f80a9923166  AC-Rogue-Cheats.asi
 4207e1c306e0bd5612f17382aabd91d675dc224abb624a56ce1f9c294374f816  AC-Rogue-Menu-Background.asi
 b9dd849bd5a1ac01a70f9ab6009c9ae14667101ad462af7b68d45f5ef1c010e2  AC-Rogue-Compatibility.asi
 df3dfb95eaac8b1ee10772c2bea9cb2625047665b0f806888089ecbbe4093c7c  AC-Rogue-Controller.asi

@@ -8,7 +8,7 @@
 
 **What stays:** keys, graphics, controller, menu picture, saves and the mods of others.
 
-**What changes by itself:** civilians come protected, in the smart way: Debug menu, **Gameplay**, to choose another or leave it as in the game. If you come from R36 or earlier, the menus use the cursor of the game, because the menu pointer is withdrawn for now. The launcher moves the old one to `_RogueOverhaul_backup` and tells you. Adaptive triggers come off.
+**What changes by itself:** civilians come protected, in full: Debug menu, **Gameplay**, to choose another or leave it as in the game. If you come from R36 or earlier, the menus use the cursor of the game, because the menu pointer is withdrawn for now. The launcher moves the old one to `_RogueOverhaul_backup` and tells you. Adaptive triggers come off.
 
 **The opening videos.** Up to R36, the launcher set them aside without asking. From R37 only if you tick it. If you already had them set aside, they stay that way: turn off **Fast start** in the launcher to see them again. Uninstalling gives them back too.
 
@@ -24,7 +24,7 @@
 
 **Lo que se queda:** teclas, gráficos, mando, imagen del menú, partidas y los mods de otros.
 
-**Lo que cambia solo:** los civiles vienen protegidos, en el modo inteligente: menú debug, **Jugabilidad**, para elegir otro o dejarlo como en el juego. Si vienes de la R36 o anterior, los menús usan el cursor del juego, porque el puntero de los menús está retirado por ahora. El launcher aparta el antiguo a `_RogueOverhaul_backup` y te lo dice. Los gatillos adaptativos vienen apagados.
+**Lo que cambia solo:** los civiles vienen protegidos, en el modo completo: menú debug, **Jugabilidad**, para elegir otro o dejarlo como en el juego. Si vienes de la R36 o anterior, los menús usan el cursor del juego, porque el puntero de los menús está retirado por ahora. El launcher aparta el antiguo a `_RogueOverhaul_backup` y te lo dice. Los gatillos adaptativos vienen apagados.
 
 **Los vídeos del principio.** Hasta la R36, el launcher los apartaba sin preguntar. Desde la R37, solo si lo marcas. Si ya los tenías apartados, siguen así: apaga **Inicio rápido** en el launcher para volver a verlos. Al desinstalar también vuelven.
 

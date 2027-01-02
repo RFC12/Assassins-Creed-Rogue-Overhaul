@@ -23,7 +23,7 @@ static int ciClase(int g) { g &= 0x1ff; return g == 0xa || g == 0x12; }
 static int ciPelea(int g, int pelea) { return (g & 0x1ff) == 0xa && pelea; }
 #ifndef CI_SOLO
 static Q eU, cU, vU, vC; /* the player as last seen while playing: trucos.c */ static volatile int ciEnem; /* an enemy close, while he comes down */
-static volatile LONG ciV = CI_LISTA, ciAviso, ciDice, ciN; /* ciN: how many times an innocent was left alone */ static int ciHay; static volatile ULONGLONG ciSube; /* when he was last off the ground */
+static volatile LONG ciV = CI_TODO, ciAviso, ciDice, ciN; /* ciN: how many times an innocent was left alone */ static int ciHay; static volatile ULONGLONG ciSube; /* when he was last off the ground */
 static B (*ciO)(Q, Q, Q, B, B); static int (*ciP)(Q, int, float, Ar *, int, B); static void (*ciFuera)(Ar *, int); static Q ciA, (*ciFicha)(Q), (*ciBicho)(Q); /* ciBicho: the card of an animal, or 0 */
 /* the card of a soldier, asked with the game's own function: it sits right before the one for what he carries (D 75), and its place is checked by the name of the card inside it */
 static void ciBuscaFicha(void) { const B *p = (const B *)(D(75) - 0x10), *q, *z = 0; int i, j; if (!dentroDe(D(75) - 0x10) || p[0] != 0x48 || p[1] != 0x85 || p[2] != 0xc9 || p[3] != 0x74 || p[5] != 0xe9) return; q = p + 10 + *(const int *)(p + 6); if (!dentroDe((Q)q)) return; for (i = 0; i < 0x60 && !z; i++) if (*(const unsigned *)(q + i) == 0x9bedc4dbu) z = q + i; (void)j; if (z) ciFicha = (Q (*)(Q))p; }
@@ -48,5 +48,5 @@ static void ciSigue(Q c, ULONGLONG t) { static ULONGLONG tl, td; static Q cc; Q 
   for (i = 0; i < k && i < 64; i++) { Q e = datosDe(bu[i]), ac; CiQuien q; int r; if (!e || e == c) continue; r = ciMira(e, &q); if (ap) { Q h = 0; if (!r || (r == 2 && hayObj && lejos(donde(e), pObj) < 30) || !(ac = actor(e)) || E_INV(ac) || ciSn >= 48 || !leeq(e + 0x108, &h) || !h) continue; { Q x = ac; F_INV(&x, 1); } ciS[ciSn++].h = h; }
     else if (q.persona) { /* what there is in the streets, each kind once: this is how the rule is checked in his game */ static unsigned ya[40]; static int n; unsigned z = (unsigned)(q.marca + 2) | (unsigned)(q.tipo + 2) << 8 | (unsigned)q.contra << 16 | (unsigned)q.pelea << 17 | (unsigned)q.mio << 18 | 1u << 24; for (j = 0; j < n && ya[j] != z; j++); if (j == n && n < 40) { ya[n++] = z; nota("Innocent: a kind of person: mark %d, soldier %d, against him %d, fights %d, ours %d: %s", q.marca, q.tipo, q.contra, q.pelea, q.mio, r == 1 ? "innocent" : r ? "not sure" : "no"); } } }
   if (!ap) td = t; }
-static void ciLee(const wchar_t *f) { int v = GetPrivateProfileIntW(L"Protection", L"Civilians", CI_LISTA, f); ciV = v < 0 || v >= CI_N ? CI_LISTA : v; ciAviso = GetPrivateProfileIntW(L"Protection", L"CiviliansNotice", 0, f) != 0; }
+static void ciLee(const wchar_t *f) { int v = GetPrivateProfileIntW(L"Protection", L"Civilians", CI_TODO, f); ciV = v < 0 || v >= CI_N ? CI_TODO : v /* as it comes, the one seen in the game */; ciAviso = GetPrivateProfileIntW(L"Protection", L"CiviliansNotice", 0, f) != 0; }
 #endif
